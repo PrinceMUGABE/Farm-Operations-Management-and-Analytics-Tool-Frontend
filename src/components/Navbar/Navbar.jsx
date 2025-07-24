@@ -5,12 +5,11 @@ import { IoMdClose } from "react-icons/io";
 import ResponsiveMenu from "./ResponsiveMenu";
 import Logo from "../../assets/pictures/minagri.jpg";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 
 export const MenuLinks = [
-  { id: 1, name: "home", link: "/" },
-  { id: 4, name: "about", link: "/about" },
-  { id: 5, name: "services", link: "/#service" },
+  { id: 1, name: "home", link: "#hero" },
+  { id: 4, name: "about", link: "#about" },
+  { id: 5, name: "services", link: "#services" },
   { id: 6, name: "contact", link: "#contact" },
 ];
 
@@ -18,7 +17,6 @@ const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
   const [showContact, setShowContact] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { i18n, t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -32,33 +30,20 @@ const Navbar = () => {
   const handleLoginClick = () => navigate("/login");
 
   const handleLinkClick = (name, link) => {
-    if (name === "contact") {
-      setShowContact(true);
-    } else if (link.startsWith("/#")) {
-      const targetId = link.substring(2);
-      if (location.pathname !== "/") {
-        navigate("/");
-        setTimeout(() => {
-          const element = document.getElementById(targetId);
-          if (element) element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      } else {
-        const element = document.getElementById(targetId);
-        if (element) element.scrollIntoView({ behavior: "smooth" });
+  if (link.startsWith("#")) {
+      // Handle section scrolling
+      const targetId = link.substring(1);
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
       }
+      // Close mobile menu if open
+      setShowMenu(false);
     } else {
       navigate(link);
     }
   };
 
-  const phoneNumbers = [
-    { number: "+250796087267", display: "+250 796 087 267" },
-    { number: "+250783251199", display: "+250 783 251 199" },
-    { number: "+250725169154", display: "+250 725 196 154" },
-  ];
-  const emails = ["minagri@gmail.com"];
-
-  const getEmailLink = (email) => `mailto:${email}`;
 
   return (
     <>
@@ -100,7 +85,7 @@ const Navbar = () => {
                             : "text-gray-800 hover:text-green-700 hover:border-b-2 hover:border-green-700"
                         }`}
                       >
-                        {t(name)}
+                        {name.charAt(0).toUpperCase() + name.slice(1)}
                       </a>
                     </li>
                   );
@@ -112,18 +97,8 @@ const Navbar = () => {
                 className="bg-green-700 text-white py-2 px-5 rounded hover:bg-green-800 transition-colors duration-300 font-medium shadow-sm"
                 aria-label="Login"
               >
-                {t("login")}
+                Login
               </button>
-
-              <select
-                onChange={(e) => i18n.changeLanguage(e.target.value)}
-                value={i18n.language}
-                className="border border-gray-300 text-gray-700 rounded px-3 py-1 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-600"
-              >
-                <option value="en">ENG</option>
-                <option value="fr">FR</option>
-                <option value="rw">RW</option>
-              </select>
             </nav>
 
             <button
@@ -143,50 +118,7 @@ const Navbar = () => {
         />
       </header>
 
-      {/* Contact Modal */}
-      {showContact && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl mx-auto relative animate-fadeIn">
-            <button
-              onClick={() => setShowContact(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
-              aria-label="Close contact dialog"
-            >
-              <IoMdClose size={24} />
-            </button>
 
-            <div className="p-8">
-              <h2 className="text-green-800 font-bold text-3xl mb-6 text-center">{t("Contact Us")}</h2>
-              <div className="flex flex-col md:flex-row gap-8">
-                <div className="md:w-1/2">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-4">{t("Phone Numbers")}</h3>
-                  <ul className="space-y-3 text-lg text-gray-600">
-                    {phoneNumbers.map((phone, idx) => (
-                      <li key={idx}>
-                        <a href={`tel:${phone.number}`} className="text-green-700 hover:underline hover:text-green-800">
-                          {phone.display}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="md:w-1/2">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-4">{t("Email Addresses")}</h3>
-                  <ul className="space-y-3 text-lg text-gray-600">
-                    {emails.map((email, idx) => (
-                      <li key={idx}>
-                        <a href={getEmailLink(email)} className="text-green-700 hover:underline hover:text-green-800">
-                          {email}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };

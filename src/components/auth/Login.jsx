@@ -105,7 +105,7 @@ const Login = () => {
           if (user.role.trim().toLowerCase() === "admin") {
             navigate("/admin");
           } else if (user.role.trim().toLowerCase() === "farmer") {
-            navigate("/farmer");
+            navigate("/farmer/predictions");
           }
           else {
             console.log(t("Uknown role"));

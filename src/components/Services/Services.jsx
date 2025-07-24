@@ -1,52 +1,50 @@
 /* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { Cloud, BarChart2, Droplet, Calendar, AlertTriangle } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 const FarmingServices = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const servicesPerPage = 5;
-  const { t } = useTranslation();
 
   const servicesData = [
     {
-      name: t("services.weatherPrediction"),
+      name: "Weather Prediction",
       icon: <div className="rounded-full bg-green-700 p-6 w-24 h-24 flex items-center justify-center">
         <Cloud color="white" size={36} />
       </div>,
-      ctaText: t("services.viewForecasts"),
+      ctaText: "View Forecasts",
       link: "#",
     },
     {
-      name: t("services.cropYieldAnalytics"),
+      name: "Crop Yield Analytics",
       icon: <div className="rounded-full bg-green-700 p-6 w-24 h-24 flex items-center justify-center">
         <BarChart2 color="white" size={36} />
       </div>,
-      ctaText: t("services.viewPredictions"),
+      ctaText: "View Predictions",
       link: "#",
     },
     {
-      name: t("services.resourceAllocation"),
+      name: "Resource Allocation",
       icon: <div className="rounded-full bg-green-700 p-6 w-24 h-24 flex items-center justify-center">
         <Droplet color="white" size={36} />
       </div>,
-      ctaText: t("services.manageResources"),
+      ctaText: "Manage Resources",
       link: "#",
     },
     {
-      name: t("services.farmPlanning"),
+      name: "Farm Planning",
       icon: <div className="rounded-full bg-green-700 p-6 w-24 h-24 flex items-center justify-center">
         <Calendar color="white" size={36} />
       </div>,
-      ctaText: t("services.viewPlanner"),
+      ctaText: "View Planner",
       link: "#",
     },
     {
-      name: t("services.riskManagement"),
+      name: "Risk Management",
       icon: <div className="rounded-full bg-green-700 p-6 w-24 h-24 flex items-center justify-center">
         <AlertTriangle color="white" size={36} />
       </div>,
-      ctaText: t("services.viewAlerts"),
+      ctaText: "View Alerts",
       link: "#",
     },
   ];
@@ -61,10 +59,10 @@ const FarmingServices = () => {
         <div className="container mx-auto px-4">
           <div className="pb-8 text-center">
             <h1 className="text-3xl font-semibold mb-2">
-              {t("services.title")}
+              Our Farming Services
             </h1>
             <p className="text-gray-300">
-              {t("services.subtitle")}
+              Comprehensive solutions to optimize your agricultural operations
             </p>
           </div>
 

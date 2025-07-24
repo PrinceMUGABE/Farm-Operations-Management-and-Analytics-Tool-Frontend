@@ -46,7 +46,7 @@ const ClientSatisfaction = () => {
   ];
 
   return (
-    <section id="client-satisfaction" className="py-12 bg-white">
+    <section id="about" className="py-12 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-green-800 mb-3">
