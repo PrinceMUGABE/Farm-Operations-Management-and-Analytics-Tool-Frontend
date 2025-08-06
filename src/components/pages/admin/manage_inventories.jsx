@@ -42,6 +42,8 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import img from "../../../assets/pictures/Sorghum-1.jpg"
+import Logo from "../../../assets/pictures/minagri.jpg";
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -56,11 +58,11 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-4 text-green-100 bg-green-900 rounded-lg">
+        <div className="p-4 text-gray-800 bg-white rounded-lg shadow-lg border">
           <h3 className="font-semibold">Something went wrong</h3>
           <button
             onClick={() => window.location.reload()}
-            className="mt-2 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+            className="mt-2 px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700"
           >
             Refresh Page
           </button>
@@ -74,15 +76,15 @@ class ErrorBoundary extends React.Component {
 // Summary Card Component
 const SummaryCard = ({ icon, title, value, bgColor, textColor }) => (
   <div
-    className={`${bgColor} rounded-lg shadow-xl p-5 border-l-4 border-teal-400 flex items-center justify-between transition-all duration-300 hover:translate-y-[-3px]`}
+    className={`bg-white/90 backdrop-blur-sm rounded-lg shadow-xl p-5 border-l-4 border-gray-600 flex items-center justify-between transition-all duration-300 hover:translate-y-[-3px] hover:bg-white/95`}
   >
     <div>
-      <p className="text-slate-300 text-xs uppercase tracking-wider mb-1">
+      <p className="text-gray-600 text-xs uppercase tracking-wider mb-1">
         {title}
       </p>
-      <p className={`text-2xl font-mono font-bold ${textColor}`}>{value}</p>
+      <p className={`text-2xl font-mono font-bold text-gray-800`}>{value}</p>
     </div>
-    <div className={`${textColor} bg-opacity-10 p-4 rounded-full`}>
+    <div className={`text-gray-600 bg-gray-100 p-4 rounded-full`}>
       <FontAwesomeIcon icon={icon} size="lg" />
     </div>
   </div>
@@ -112,7 +114,7 @@ function Datasets() {
   });
   const navigate = useNavigate();
 
-  const COLORS = ['#2A7B9B', '#22C1C3', '#57C785'];
+  const COLORS = ['#4B5563', '#6B7280', '#9CA3AF'];
   const token = localStorage.getItem("token");
 
   // Add these classes to headings
@@ -210,70 +212,228 @@ function Datasets() {
   };
 
   const handleDownload = {
-    PDF: () => {
-      const doc = new jsPDF();
-      
-      // Add title
-      doc.setFontSize(16);
-      doc.text("Datasets Summary", 14, 15);
-      
-      // Create table data
-      const tableColumn = ["Name", "Columns", "Size", "Modified Date"];
-      const tableRows = filteredSortedData.map(dataset => [
-        dataset.name,
-        dataset.columns.length.toString(),
-        dataset.size_human,
-        new Date(dataset.last_modified * 1000).toLocaleDateString()
-      ]);
-      
-      doc.autoTable({
-        head: [tableColumn],
-        body: tableRows,
-        startY: 25,
-        styles: { fontSize: 10 },
-        columnStyles: { 0: { cellWidth: 70 } }
-      });
-      
-      doc.save("datasets_summary.pdf");
-    },
-    Excel: () => {
-      // Format data for Excel
-      const excelData = filteredSortedData.map(dataset => ({
-        'Dataset Name': dataset.name,
-        'Number of Columns': dataset.columns.length,
-        'Size': dataset.size_human,
-        'Last Modified': new Date(dataset.last_modified * 1000).toLocaleDateString()
-      }));
-      
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(
-        workbook,
-        XLSX.utils.json_to_sheet(excelData),
-        "Datasets"
+  PDF: () => {
+    const doc = new jsPDF({
+      orientation: "landscape",
+      unit: "mm"
+    });
+
+    // Add logo to PDF
+    const logoWidth = 30;
+    const logoHeight = 30;
+    const pageWidth = doc.internal.pageSize.getWidth();
+    
+    doc.addImage(Logo, 'JPEG', 15, 10, logoWidth, logoHeight);
+    
+    // Header with logo and title
+    doc.setFontSize(20);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(40, 40, 40);
+    doc.text("Dataset Management Report", pageWidth / 2, 25, { align: "center" });
+    
+    // Report metadata
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    const currentDate = new Date().toLocaleDateString();
+    doc.text(`Report generated on: ${currentDate}`, pageWidth - 15, 20, { align: "right" });
+    
+    // Add decorative line
+    doc.setDrawColor(200, 200, 200);
+    doc.setLineWidth(0.5);
+    doc.line(15, 35, pageWidth - 15, 35);
+    
+    // Summary section
+    doc.setFontSize(14);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(50, 50, 50);
+    doc.text("Summary Statistics", 15, 45);
+    
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    
+    // Summary cards
+    const summaryCards = [
+      { title: "Total Datasets", value: filteredSortedData.length },
+      { title: "Total Size", value: `${summaryMetrics.totalSizeMB} MB` },
+      { title: "Avg Columns", value: summaryMetrics.avgColumns },
+      { title: "Recent Datasets", value: summaryMetrics.recentDatasets }
+    ];
+    
+    // Draw summary cards
+    summaryCards.forEach((card, i) => {
+      const x = 15 + (i * 45);
+      if (x < pageWidth - 45) {
+        // Card background
+        doc.setFillColor(245, 245, 245);
+        doc.roundedRect(x, 50, 40, 20, 2, 2, 'F');
+        
+        // Card border
+        doc.setDrawColor(220, 220, 220);
+        doc.roundedRect(x, 50, 40, 20, 2, 2, 'S');
+        
+        // Card content
+        doc.setFontSize(8);
+        doc.setTextColor(100, 100, 100);
+        doc.text(card.title, x + 20, 55, { align: "center" });
+        
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(40, 40, 40);
+        doc.text(card.value.toString(), x + 20, 62, { align: "center" });
+      }
+    });
+    
+    // Main table
+    doc.setFontSize(12);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(50, 50, 50);
+    doc.text("Dataset Details", 15, 80);
+    
+    const tableColumn = [
+      "No.", 
+      "Dataset Name", 
+      "Columns", 
+      "Size", 
+      "Last Modified",
+      "Status"
+    ];
+    
+    const tableRows = filteredSortedData.map((dataset, index) => [
+      (index + 1).toString(),
+      dataset.name.length > 20 ? dataset.name.substring(0, 20) + "..." : dataset.name,
+      dataset.columns.length.toString(),
+      dataset.size_human,
+      new Date(dataset.last_modified * 1000).toLocaleDateString(),
+      "Active"
+    ]);
+    
+    doc.autoTable({
+      startY: 85,
+      head: [tableColumn],
+      body: tableRows,
+      theme: "grid",
+      headStyles: {
+        fillColor: [55, 65, 81], // gray-700
+        textColor: [255, 255, 255],
+        fontSize: 9,
+        cellPadding: 3,
+      },
+      bodyStyles: {
+        textColor: [40, 40, 40],
+        fontSize: 8,
+        cellPadding: 2,
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252] // gray-50
+      },
+      margin: { left: 15, right: 15 },
+      styles: {
+        overflow: "linebreak",
+        cellWidth: "wrap",
+      },
+      columnStyles: {
+        0: { cellWidth: 10 },
+        1: { cellWidth: 40 },
+        2: { cellWidth: 20 },
+        3: { cellWidth: 20 },
+        4: { cellWidth: 25 },
+        5: { cellWidth: 20 }
+      }
+    });
+    
+    // Footer
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(8);
+      doc.setTextColor(150, 150, 150);
+      doc.text(
+        `Page ${i} of ${pageCount}`,
+        pageWidth - 15,
+        doc.internal.pageSize.getHeight() - 10,
+        { align: "right" }
       );
-      XLSX.writeFile(workbook, "datasets_summary.xlsx");
-    },
-    CSV: () => {
-      // Format data for CSV
-      const csvData = filteredSortedData.map(dataset => ({
-        'Dataset Name': dataset.name,
-        'Number of Columns': dataset.columns.length,
-        'Size': dataset.size_human,
-        'Last Modified': new Date(dataset.last_modified * 1000).toLocaleDateString()
-      }));
-      
-      const headers = Object.keys(csvData[0]).join(",");
-      const rows = csvData.map(row => Object.values(row).join(",")).join("\n");
-      const csvContent = "data:text/csv;charset=utf-8," + headers + "\n" + rows;
-      
-      const link = document.createElement("a");
-      link.setAttribute("href", encodeURI(csvContent));
-      link.setAttribute("download", "datasets_summary.csv");
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    },
-  };
+      // Add small logo to footer
+      doc.addImage(Logo, 'JPEG', 15, doc.internal.pageSize.getHeight() - 15, 15, 15);
+    }
+    
+    doc.save("dataset_report.pdf");
+  },
+  
+  Excel: () => {
+    // Create workbook
+    const workbook = XLSX.utils.book_new();
+    
+    // Add logo to Excel by creating a worksheet with the logo
+    const wsLogo = XLSX.utils.aoa_to_sheet([
+      [""],
+      ["", "Dataset Management Report"],
+      ["", `Generated on: ${new Date().toLocaleDateString()}`],
+      [""]
+    ]);
+    
+    // Merge cells for logo and title
+    if (!wsLogo["!merges"]) wsLogo["!merges"] = [];
+    wsLogo["!merges"].push({ s: { r: 1, c: 1 }, e: { r: 1, c: 5 } });
+    wsLogo["!merges"].push({ s: { r: 2, c: 1 }, e: { r: 2, c: 5 } });
+    
+    // Add logo worksheet
+    XLSX.utils.book_append_sheet(workbook, wsLogo, "Report Info");
+    
+    // Format data for Excel
+    const excelData = [
+      ["No.", "Dataset Name", "Columns", "Size", "Last Modified", "Status"],
+      ...filteredSortedData.map((dataset, index) => [
+        index + 1,
+        dataset.name,
+        dataset.columns.length,
+        dataset.size_human,
+        new Date(dataset.last_modified * 1000).toLocaleDateString(),
+        "Active"
+      ])
+    ];
+    
+    const wsData = XLSX.utils.aoa_to_sheet(excelData);
+    
+    // Add data worksheet
+    XLSX.utils.book_append_sheet(workbook, wsData, "Datasets");
+    
+    // Generate Excel file
+    XLSX.writeFile(workbook, "dataset_report.xlsx", {
+      bookType: "xlsx",
+      compression: true
+    });
+  },
+  
+  CSV: () => {
+    // Format data for CSV with header
+    const csvData = [
+      ["No.", "Dataset Name", "Columns", "Size", "Last Modified", "Status"],
+      ...filteredSortedData.map((dataset, index) => [
+        index + 1,
+        `"${dataset.name.replace(/"/g, '""')}"`,
+        dataset.columns.length,
+        dataset.size_human,
+        new Date(dataset.last_modified * 1000).toLocaleDateString(),
+        "Active"
+      ])
+    ];
+    
+    // Convert to CSV string
+    const csvContent = csvData.map(row => row.join(",")).join("\n");
+    
+    // Create download link
+    const link = document.createElement("a");
+    link.setAttribute(
+      "href",
+      `data:text/csv;charset=utf-8,\ufeff${encodeURIComponent(csvContent)}`
+    );
+    link.setAttribute("download", "dataset_report.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+};
 
   // Filter and sort data
   const filteredSortedData = useMemo(() => {
@@ -394,36 +554,37 @@ function Datasets() {
     return (
       <div className="w-full lg:w-1/3 space-y-6">
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
-            <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
+          <div className="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg border border-gray-200 h-72">
+            <h3 className="text-sm font-semibold mb-4 text-gray-700 flex items-center">
               <FontAwesomeIcon icon={faDatabase} className="mr-2" />
               Top 5 Datasets by Size (MB)
             </h3>
             <ResponsiveContainer>
               <LineChart data={sizeData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                 <XAxis 
                   dataKey="name" 
-                  tick={{ fontSize: 11, fill: "#CBD5E1" }}
-                  stroke="#475569"
+                  tick={{ fontSize: 11, fill: "#4B5563" }}
+                  stroke="#6B7280"
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#CBD5E1" }}
-                  stroke="#475569"
+                  tick={{ fontSize: 11, fill: "#4B5563" }}
+                  stroke="#6B7280"
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#1E293B",
-                    borderColor: "#334155",
+                    backgroundColor: "#FFFFFF",
+                    borderColor: "#E5E7EB",
                     borderRadius: "0.5rem",
                     boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                    color: "#1F2937"
                   }}
                   formatter={(value) => [`${value} MB`, "Size"]}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="size" 
-                  stroke="#0EA5E9" 
+                  stroke="#4B5563" 
                   strokeWidth={2}
                   name="Size (MB)"
                   activeDot={{ r: 6 }}
@@ -434,8 +595,8 @@ function Datasets() {
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
-            <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
+          <div className="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg border border-gray-200 h-72">
+            <h3 className="text-sm font-semibold mb-4 text-gray-700 flex items-center">
               <FontAwesomeIcon icon={faColumns} className="mr-2" />
               Column Count Distribution
             </h3>
@@ -451,7 +612,7 @@ function Datasets() {
                   label={{
                     position: "outside",
                     offset: 10,
-                    fill: "#e5e7eb",
+                    fill: "#374151",
                   }}
                 >
                   {columnData.map((_, index) => (
@@ -463,16 +624,16 @@ function Datasets() {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#1f2937",
-                    borderColor: "#374151",
-                    color: "#f9fafb",
+                    backgroundColor: "#FFFFFF",
+                    borderColor: "#E5E7EB",
+                    color: "#1F2937",
                   }}
                   formatter={(value, name, props) => [`${value} datasets`, `${props.payload.name} columns`]}
                 />
                 <Legend
                   verticalAlign="bottom"
                   height={36}
-                  wrapperStyle={{ color: "#e5e7eb" }}
+                  wrapperStyle={{ color: "#374151" }}
                   formatter={(value) => `${value} columns`}
                 />
               </PieChart>
@@ -500,14 +661,14 @@ function Datasets() {
     <div className="animate-pulse">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="bg-slate-800 rounded-lg shadow-lg p-5 h-24" />
+          <div key={i} className="bg-white/80 rounded-lg shadow-lg p-5 h-24" />
         ))}
       </div>
-      <div className="bg-slate-800 p-6 rounded-lg shadow-lg mb-6">
-        <div className="h-8 bg-slate-700 rounded mb-6 w-3/4" />
+      <div className="bg-white/80 p-6 rounded-lg shadow-lg mb-6">
+        <div className="h-8 bg-gray-300 rounded mb-6 w-3/4" />
         <div className="space-y-3">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-12 bg-slate-700 rounded" />
+            <div key={i} className="h-12 bg-gray-300 rounded" />
           ))}
         </div>
       </div>
@@ -516,13 +677,21 @@ function Datasets() {
 
   return (
     <ErrorBoundary>
-      <div className="p-6 bg-gradient-to-b from-slate-800 to-slate-900 min-h-screen">
-        <div className="max-w-7xl mx-auto space-y-6">
-          <div className="mb-6 p-6 bg-slate-800 rounded-lg shadow-xl border-b-4 border-teal-500">
-            <h1 className="text-center text-teal-400 font-bold text-2xl mb-2">
+      <div 
+        className="p-6 min-h-screen bg-cover bg-center bg-fixed relative"
+        style={{
+          backgroundImage: `url(${img})`,
+        }}
+      >
+        {/* Background overlay */}
+        <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px]"></div>
+        
+        <div className="max-w-7xl mx-auto space-y-6 relative z-10">
+          <div className="mb-6 p-6 bg-white/90 backdrop-blur-sm rounded-lg shadow-xl border-b-4 border-gray-600">
+            <h1 className="text-center text-gray-800 font-bold text-2xl mb-2">
               Dataset Management Dashboard
             </h1>
-            <p className="text-center text-slate-400 text-sm max-w-2xl mx-auto">
+            <p className="text-center text-gray-600 text-sm max-w-2xl mx-auto">
               Comprehensive dataset management system for browsing, previewing, and managing CSV datasets
             </p>
           </div>
@@ -531,8 +700,8 @@ function Datasets() {
             <div
               className={`fixed top-5 right-5 py-3 px-4 rounded-lg shadow-xl border-l-4 z-50 transition-all duration-300 transform translate-x-0 ${
                 messageType === "success"
-                  ? "bg-teal-800 text-teal-100 border-teal-500"
-                  : "bg-amber-800 text-amber-100 border-amber-500"
+                  ? "bg-green-50 text-green-800 border-green-400"
+                  : "bg-amber-50 text-amber-800 border-amber-400"
               }`}
             >
               <div className="flex items-center">
@@ -552,7 +721,7 @@ function Datasets() {
                 </div>
                 <button
                   onClick={() => setMessage("")}
-                  className="ml-4 text-slate-300 hover:text-white"
+                  className="ml-4 text-gray-500 hover:text-gray-800"
                 >
                   <FontAwesomeIcon icon={faTimes} />
                 </button>
@@ -567,42 +736,42 @@ function Datasets() {
                 icon={faTable}
                 title="Total Datasets"
                 value={summaryMetrics.total}
-                bgColor="bg-gray-900"
-                textColor="text-blue-400"
+                bgColor="bg-white/90"
+                textColor="text-gray-800"
               />
               <SummaryCard
                 icon={faDatabase}
                 title="Total Size"
                 value={`${summaryMetrics.totalSizeMB} MB`}
-                bgColor="bg-gray-900"
-                textColor="text-green-400"
+                bgColor="bg-white/90"
+                textColor="text-gray-800"
               />
               <SummaryCard
                 icon={faColumns}
                 title="Avg. Columns"
                 value={summaryMetrics.avgColumns}
-                bgColor="bg-gray-900"
-                textColor="text-green-400"
+                bgColor="bg-white/90"
+                textColor="text-gray-800"
               />
               <SummaryCard
                 icon={faCalendarAlt}
                 title="New Datasets (30 days)"
                 value={summaryMetrics.recentDatasets}
-                bgColor="bg-gray-900"
-                textColor="text-yellow-400"
+                bgColor="bg-white/90"
+                textColor="text-gray-800"
               />
             </div>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-6">
             <div className="w-full lg:w-2/3">
-              <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700 mb-6">
+              <div className="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg border border-gray-200 mb-6">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
                   <div className="flex items-center">
-                    <span className="text-green-400 flex items-center">
+                    <span className="text-gray-700 flex items-center">
                       <FontAwesomeIcon icon={faTable} className="mr-2" />
                       <span className="font-semibold">Filtered Datasets:</span>
-                      <span className="ml-2 px-3 py-1 bg-green-600 text-white rounded-full">
+                      <span className="ml-2 px-3 py-1 bg-gray-600 text-white rounded-full">
                         {filteredSortedData.length}
                       </span>
                     </span>
@@ -621,21 +790,21 @@ function Datasets() {
                         placeholder="Search datasets..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 pr-4 py-2 w-full text-gray-300 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                        className="pl-10 pr-4 py-2 w-full text-gray-800 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                       />
                     </div>
 
                     <div className="relative">
                       <button
                         onClick={() => setFilterMenuVisible(!filterMenuVisible)}
-                        className="py-2 bg-indigo-600 px-4 rounded-lg text-white flex items-center justify-center hover:bg-indigo-700 transition duration-200 w-full sm:w-auto"
+                        className="py-2 bg-gray-600 px-4 rounded-lg text-white flex items-center justify-center hover:bg-gray-700 transition duration-200 w-full sm:w-auto"
                       >
                         <FontAwesomeIcon icon={faFilter} className="mr-2" />
                         Filters
                       </button>
                       {filterMenuVisible && (
-                        <div className="absolute right-0 mt-2 bg-gray-800 text-gray-200 shadow-lg rounded-lg p-4 z-10 border border-gray-700 w-64">
-                          <h4 className="font-semibold mb-3 pb-2 border-b border-gray-700">
+                        <div className="absolute right-0 mt-2 bg-white text-gray-800 shadow-lg rounded-lg p-4 z-10 border border-gray-300 w-64">
+                          <h4 className="font-semibold mb-3 pb-2 border-b border-gray-300">
                             Advanced Filters
                           </h4>
 
@@ -654,26 +823,7 @@ function Datasets() {
                                   sizeMin: e.target.value,
                                 })
                               }
-                              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                            />
-                          </div>
-
-                          <div className="mb-3">
-                            <label className="block text-sm font-medium mb-1">
-                              Size (Max MB)
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="0.1"
-                              value={filters.sizeMax}
-                              onChange={(e) =>
-                                setFilters({
-                                  ...filters,
-                                  sizeMax: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                             />
                           </div>
 
@@ -690,7 +840,7 @@ function Datasets() {
                                   dateFrom: e.target.value,
                                 })
                               }
-                              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                             />
                           </div>
 
@@ -707,7 +857,7 @@ function Datasets() {
                                   dateTo: e.target.value,
                                 })
                               }
-                              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                             />
                           </div>
 
@@ -724,7 +874,7 @@ function Datasets() {
                                     sortField: e.target.value,
                                   })
                                 }
-                                className="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                                className="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500"
                               >
                                 <option value="last_modified">Last Modified</option>
                                 <option value="name">Name</option>
@@ -740,7 +890,7 @@ function Datasets() {
                                         : "asc",
                                   })
                                 }
-                                className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg hover:bg-gray-600"
+                                className="px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200"
                                 title={
                                   filters.sortDirection === "asc"
                                     ? "Ascending"
@@ -771,13 +921,13 @@ function Datasets() {
                                 });
                                 setFilterMenuVisible(false);
                               }}
-                              className="px-3 py-1 bg-gray-700 text-gray-300 rounded hover:bg-gray-600 text-sm"
+                              className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm"
                             >
                               Reset
                             </button>
                             <button
                               onClick={() => setFilterMenuVisible(false)}
-                              className="px-3 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700 text-sm"
+                              className="px-3 py-1 bg-gray-600 text-white rounded hover:bg-gray-700 text-sm"
                             >
                               Apply
                             </button>
@@ -789,14 +939,14 @@ function Datasets() {
                     <div className="relative">
                       <button
                         onClick={() => setDownloadMenuVisible(!downloadMenuVisible)}
-                        className="py-2 bg-green-600 px-4 rounded-lg text-white flex items-center justify-center hover:bg-green-700 transition duration-200 w-full sm:w-auto"
+                        className="py-2 bg-gray-600 px-4 rounded-lg text-white flex items-center justify-center hover:bg-gray-700 transition duration-200 w-full sm:w-auto"
                       >
                         <FontAwesomeIcon icon={faDownload} className="mr-2" />
                         Export
                       </button>
                       {downloadMenuVisible && (
-                        <div className="absolute right-0 mt-2 bg-gray-800 text-gray-200 shadow-lg rounded-lg p-4 z-10 border border-gray-700 w-48">
-                          <h4 className="font-semibold mb-3 pb-2 border-b border-gray-700">
+                        <div className="absolute right-0 mt-2 bg-white text-gray-800 shadow-lg rounded-lg p-4 z-10 border border-gray-300 w-48">
+                          <h4 className="font-semibold mb-3 pb-2 border-b border-gray-300">
                             Export Options
                           </h4>
                           <ul className="space-y-2">
@@ -806,11 +956,11 @@ function Datasets() {
                                   handleDownload.PDF();
                                   setDownloadMenuVisible(false);
                                 }}
-                                className="w-full text-left px-3 py-2 hover:bg-gray-700 rounded-md transition duration-200 flex items-center"
+                                className="w-full text-left px-3 py-2 hover:bg-gray-100 rounded-md transition duration-200 flex items-center"
                               >
                                 <FontAwesomeIcon
                                   icon={faDownload}
-                                  className="mr-2 text-red-400"
+                                  className="mr-2 text-red-500"
                                 />
                                 PDF
                               </button>
@@ -821,11 +971,11 @@ function Datasets() {
                                   handleDownload.Excel();
                                   setDownloadMenuVisible(false);
                                 }}
-                                className="w-full text-left px-3 py-2 hover:bg-gray-700 rounded-md transition duration-200 flex items-center"
+                                className="w-full text-left px-3 py-2 hover:bg-gray-100 rounded-md transition duration-200 flex items-center"
                               >
                                 <FontAwesomeIcon
                                   icon={faFileExcel}
-                                  className="mr-2 text-green-400"
+                                  className="mr-2 text-green-600"
                                 />
                                 Excel
                               </button>
@@ -836,11 +986,11 @@ function Datasets() {
                                   handleDownload.CSV();
                                   setDownloadMenuVisible(false);
                                 }}
-                                className="w-full text-left px-3 py-2 hover:bg-gray-700 rounded-md transition duration-200 flex items-center"
+                                className="w-full text-left px-3 py-2 hover:bg-gray-100 rounded-md transition duration-200 flex items-center"
                               >
                                 <FontAwesomeIcon
                                   icon={faFileCsv}
-                                  className="mr-2 text-blue-400"
+                                  className="mr-2 text-blue-500"
                                 />
                                 CSV
                               </button>
@@ -857,43 +1007,43 @@ function Datasets() {
                 ) : (
                   <>
                     {filteredSortedData.length === 0 ? (
-                      <div className="text-center py-12 bg-gray-800 rounded-lg border border-gray-700">
-                        <div className="text-slate-400 mb-2">
+                      <div className="text-center py-12 bg-white/80 rounded-lg border border-gray-300">
+                        <div className="text-gray-400 mb-2">
                           <FontAwesomeIcon icon={faDatabase} size="3x" />
                         </div>
-                        <h3 className="text-xl font-medium text-slate-300 mb-2">No datasets found</h3>
-                        <p className="text-slate-400">Try adjusting your search criteria</p>
+                        <h3 className="text-xl font-medium text-gray-700 mb-2">No datasets found</h3>
+                        <p className="text-gray-500">Try adjusting your search criteria</p>
                       </div>
                     ) : (
                       <div className="overflow-x-auto">
                         <table className="w-full border-collapse">
                           <thead>
-                            <tr className="bg-gray-800 text-left">
-                              <th className="p-4 font-semibold text-green-400 border-b border-gray-700">Dataset Name</th>
-                              <th className="p-4 font-semibold text-green-400 border-b border-gray-700">Columns</th>
-                              <th className="p-4 font-semibold text-green-400 border-b border-gray-700">Size</th>
-                              <th className="p-4 font-semibold text-green-400 border-b border-gray-700">Last Modified</th>
-                              <th className="p-4 font-semibold text-green-400 border-b border-gray-700">Actions</th>
+                            <tr className="bg-gray-100 text-left">
+                              <th className="p-4 font-semibold text-gray-700 border-b border-gray-300">Dataset Name</th>
+                              <th className="p-4 font-semibold text-gray-700 border-b border-gray-300">Columns</th>
+                              <th className="p-4 font-semibold text-gray-700 border-b border-gray-300">Size</th>
+                              <th className="p-4 font-semibold text-gray-700 border-b border-gray-300">Last Modified</th>
+                              <th className="p-4 font-semibold text-gray-700 border-b border-gray-300">Actions</th>
                             </tr>
                           </thead>
                           <tbody>
                             {currentDatasets.map((dataset, index) => (
                               <tr 
                                 key={index}
-                                className="border-b border-gray-700 hover:bg-gray-800 transition-all duration-150"
+                                className="border-b border-gray-300 hover:bg-gray-50 transition-all duration-150"
                               >
-                                <td className="p-4 font-mono text-gray-200">{dataset.name}</td>
-                                <td className="p-4 text-gray-300">
-                                  <span className="bg-gray-700 text-gray-300 px-2 py-1 rounded text-xs">
+                                <td className="p-4 font-mono text-gray-800">{dataset.name}</td>
+                                <td className="p-4 text-gray-700">
+                                  <span className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">
                                     {dataset.columns.length} columns
                                   </span>
-                                  <div className="mt-1 text-xs text-gray-400 truncate max-w-xs">
+                                  <div className="mt-1 text-xs text-gray-500 truncate max-w-xs">
                                     {dataset.columns.slice(0, 3).join(", ")}
                                     {dataset.columns.length > 3 && "..."}
                                   </div>
                                 </td>
-                                <td className="p-4 text-gray-300 font-mono">{dataset.size_human}</td>
-                                <td className="p-4 text-gray-300">
+                                <td className="p-4 text-gray-700 font-mono">{dataset.size_human}</td>
+                                <td className="p-4 text-gray-700">
                                   {new Date(dataset.last_modified * 1000).toLocaleString()}
                                 </td>
                                 <td className="p-4">
@@ -933,7 +1083,7 @@ function Datasets() {
                 {/* Pagination Controls */}
                 {filteredSortedData.length > 0 && (
                   <div className="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <div className="text-sm text-gray-400">
+                    <div className="text-sm text-gray-600">
                       Showing {(currentPage - 1) * datasetsPerPage + 1} to{" "}
                       {Math.min(currentPage * datasetsPerPage, filteredSortedData.length)}{" "}
                       of {filteredSortedData.length} datasets
@@ -945,7 +1095,7 @@ function Datasets() {
                           setDatasetsPerPage(Number(e.target.value));
                           setCurrentPage(1);
                         }}
-                        className="bg-gray-800 border border-gray-700 text-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="bg-white border border-gray-300 text-gray-700 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-gray-500"
                       >
                         <option value="5">5 per page</option>
                         <option value="10">10 per page</option>
@@ -957,8 +1107,8 @@ function Datasets() {
                         disabled={currentPage === 1}
                         className={`px-3 py-1 rounded ${
                           currentPage === 1
-                            ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                            : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                            ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                            : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
                         }`}
                       >
                         Previous
@@ -978,8 +1128,8 @@ function Datasets() {
                                 onClick={() => setCurrentPage(i + 1)}
                                 className={`w-8 h-8 flex items-center justify-center rounded ${
                                   currentPage === i + 1
-                                    ? "bg-green-600 text-white"
-                                    : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                                    ? "bg-gray-600 text-white"
+                                    : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
                                 }`}
                               >
                                 {i + 1}
@@ -1018,8 +1168,8 @@ function Datasets() {
                         className={`px-3 py-1 rounded ${
                           currentPage ===
                           Math.ceil(filteredSortedData.length / datasetsPerPage)
-                            ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                            : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                            ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                            : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
                         }`}
                       >
                         Next
@@ -1037,9 +1187,9 @@ function Datasets() {
           {/* Preview Modal */}
           {previewData && (
             <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-              <div className="bg-gray-900 rounded-lg shadow-xl w-full max-w-6xl max-h-[90vh] overflow-hidden border border-gray-700">
-                <div className="flex justify-between items-center border-b border-gray-700 p-4">
-                  <h3 className="text-xl font-semibold text-teal-400 flex items-center">
+              <div className="bg-white rounded-lg shadow-xl w-full max-w-6xl max-h-[90vh] overflow-hidden border border-gray-300">
+                <div className="flex justify-between items-center border-b border-gray-300 p-4">
+                  <h3 className="text-xl font-semibold text-gray-800 flex items-center">
                     <FontAwesomeIcon icon={faTable} className="mr-2" />
                     {selectedDataset}
                   </h3>
@@ -1048,7 +1198,7 @@ function Datasets() {
                       setPreviewData(null);
                       setSelectedDataset(null);
                     }}
-                    className="text-gray-400 hover:text-white"
+                    className="text-gray-400 hover:text-gray-800"
                   >
                     <FontAwesomeIcon icon={faTimes} size="lg" />
                   </button>
@@ -1056,22 +1206,22 @@ function Datasets() {
                 
                 <div className="p-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div className="bg-gray-800 p-4 rounded-lg">
-                      <p className="text-xs uppercase text-gray-400 mb-1">Total Rows</p>
-                      <p className="text-2xl font-mono text-green-400">{previewData.total_rows}</p>
+                    <div className="bg-gray-100 p-4 rounded-lg">
+                      <p className="text-xs uppercase text-gray-600 mb-1">Total Rows</p>
+                      <p className="text-2xl font-mono text-gray-800">{previewData.total_rows}</p>
                     </div>
-                    <div className="bg-gray-800 p-4 rounded-lg">
-                      <p className="text-xs uppercase text-gray-400 mb-1">Total Columns</p>
-                      <p className="text-2xl font-mono text-blue-400">{previewData.columns.length}</p>
+                    <div className="bg-gray-100 p-4 rounded-lg">
+                      <p className="text-xs uppercase text-gray-600 mb-1">Total Columns</p>
+                      <p className="text-2xl font-mono text-gray-800">{previewData.columns.length}</p>
                     </div>
-                    <div className="bg-gray-800 p-4 rounded-lg">
-                      <p className="text-xs uppercase text-gray-400 mb-1">Preview Rows</p>
-                      <p className="text-2xl font-mono text-amber-400">{previewData.preview.length}</p>
+                    <div className="bg-gray-100 p-4 rounded-lg">
+                      <p className="text-xs uppercase text-gray-600 mb-1">Preview Rows</p>
+                      <p className="text-2xl font-mono text-gray-800">{previewData.preview.length}</p>
                     </div>
                   </div>
 
                   <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-green-400 mb-2 flex items-center">
+                    <h4 className="text-sm font-semibold text-gray-700 mb-2 flex items-center">
                       <FontAwesomeIcon icon={faColumns} className="mr-2" />
                       Column Names
                     </h4>
@@ -1079,7 +1229,7 @@ function Datasets() {
                       {previewData.columns.map((column, index) => (
                         <span
                           key={index}
-                          className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm"
+                          className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm"
                         >
                           {column}
                         </span>
@@ -1088,18 +1238,18 @@ function Datasets() {
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-semibold text-green-400 mb-2 flex items-center">
+                    <h4 className="text-sm font-semibold text-gray-700 mb-2 flex items-center">
                       <FontAwesomeIcon icon={faTable} className="mr-2" />
                       Data Preview
                     </h4>
                     <div className="overflow-x-auto">
                       <table className="w-full border-collapse">
                         <thead>
-                          <tr className="bg-gray-800">
+                          <tr className="bg-gray-100">
                             {previewData.columns.map((column, index) => (
                               <th
                                 key={index}
-                                className="p-3 text-left font-semibold text-teal-400 border-b border-gray-700"
+                                className="p-3 text-left font-semibold text-gray-700 border-b border-gray-300"
                               >
                                 {column}
                               </th>
@@ -1110,16 +1260,16 @@ function Datasets() {
                           {previewData.preview.map((row, rowIndex) => (
                             <tr
                               key={rowIndex}
-                              className="border-b border-gray-700 hover:bg-gray-800"
+                              className="border-b border-gray-300 hover:bg-gray-50"
                             >
                               {previewData.columns.map((column, colIndex) => (
                                 <td
                                   key={colIndex}
-                                  className="p-3 font-mono text-sm text-gray-300"
+                                  className="p-3 font-mono text-sm text-gray-800"
                                 >
                                   {row[column] !== null && row[column] !== undefined
                                     ? String(row[column])
-                                    : <span className="text-gray-500">null</span>}
+                                    : <span className="text-gray-400">null</span>}
                                 </td>
                               ))}
                             </tr>
@@ -1136,15 +1286,15 @@ function Datasets() {
           {/* File Upload Modal */}
           {selectedDataset && !previewData && (
             <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
-              <div className="bg-gray-900 rounded-lg shadow-xl w-full max-w-md overflow-hidden border border-gray-700">
-                <div className="flex justify-between items-center border-b border-gray-700 p-4">
-                  <h3 className="text-xl font-semibold text-amber-400 flex items-center">
+              <div className="bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden border border-gray-300">
+                <div className="flex justify-between items-center border-b border-gray-300 p-4">
+                  <h3 className="text-xl font-semibold text-gray-800 flex items-center">
                     <FontAwesomeIcon icon={faFileUpload} className="mr-2" />
                     Update Dataset
                   </h3>
                   <button
                     onClick={() => setSelectedDataset(null)}
-                    className="text-gray-400 hover:text-white"
+                    className="text-gray-400 hover:text-gray-800"
                   >
                     <FontAwesomeIcon icon={faTimes} size="lg" />
                   </button>
@@ -1153,25 +1303,25 @@ function Datasets() {
                 <div className="p-6">
                   <form onSubmit={(e) => handleUploadFile(e, selectedDataset)}>
                     <div className="mb-6">
-                      <p className="text-gray-300 mb-2">
-                        You are about to update <span className="font-semibold text-amber-400">{selectedDataset}</span>
+                      <p className="text-gray-700 mb-2">
+                        You are about to update <span className="font-semibold text-gray-800">{selectedDataset}</span>
                       </p>
-                      <p className="text-gray-400 text-sm mb-4">
+                      <p className="text-gray-600 text-sm mb-4">
                         The new file must have the exact same column structure as the existing dataset.
                       </p>
                       
-                      <div className="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center">
-                        <FontAwesomeIcon icon={faFileUpload} className="text-gray-500 text-3xl mb-3" />
-                        <p className="mb-2 text-gray-400">Choose a CSV file to upload</p>
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                        <FontAwesomeIcon icon={faFileUpload} className="text-gray-400 text-3xl mb-3" />
+                        <p className="mb-2 text-gray-600">Choose a CSV file to upload</p>
                         <input
                           type="file"
                           accept=".csv"
-                          className="block w-full text-sm text-gray-400
+                          className="block w-full text-sm text-gray-600
                             file:mr-4 file:py-2 file:px-4
                             file:rounded-md file:border-0
                             file:text-sm file:font-semibold
-                            file:bg-green-600 file:text-white
-                            hover:file:bg-green-700"
+                            file:bg-gray-600 file:text-white
+                            hover:file:bg-gray-700"
                         />
                       </div>
                     </div>
@@ -1180,13 +1330,13 @@ function Datasets() {
                       <button
                         type="button"
                         onClick={() => setSelectedDataset(null)}
-                        className="px-4 py-2 bg-gray-700 text-gray-300 rounded-md hover:bg-gray-600"
+                        className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-700 flex items-center"
+                        className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 flex items-center"
                       >
                         <FontAwesomeIcon icon={faFileUpload} className="mr-2" />
                         Upload

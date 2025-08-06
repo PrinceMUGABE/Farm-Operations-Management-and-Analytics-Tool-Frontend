@@ -32,6 +32,7 @@ import {
   Line,
   Bar,
 } from "recharts";
+import img from "../../../assets/pictures/Sorghum-1.jpg";
 
 // Color palette for charts
 const COLORS = [
@@ -60,6 +61,14 @@ const STATUS_COLORS = {
 };
 
 const BASE_URL = "http://127.0.0.1:8000";
+
+const backgroundStyle = {
+  backgroundImage: `url(${img})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundAttachment: 'fixed',
+  backgroundRepeat: 'no-repeat',
+};
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -590,9 +599,9 @@ const adaptPredictionsData = (predictionsData) => {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-gray-950 min-h-screen text-gray-300">
+    <div className="p-6 space-y-6  min-h-screen text-gray-300" style={backgroundStyle}>
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-green-500">Admin Dashboard</h1>
+        <h1 className="text-3xl font-bold bg-black">Admin Dashboard</h1>
         <div className="flex space-x-4">
           <select
             className="bg-gray-800 text-gray-300 rounded-md border border-gray-700 px-3 py-2"
@@ -613,7 +622,7 @@ const adaptPredictionsData = (predictionsData) => {
           <div className="p-5">
             <div className="flex items-center">
               <div className="rounded-full bg-gray-800 p-3">
-                <Users className="h-6 w-6 text-green-500" />
+                <Users className="h-6 w-6 bg-black" />
               </div>
               <div className="ml-4">
                 <p className="text-sm text-gray-400">Total Users</p>
@@ -638,7 +647,7 @@ const adaptPredictionsData = (predictionsData) => {
           <div className="p-5">
             <div className="flex items-center">
               <div className="rounded-full bg-gray-800 p-3">
-                <MapPin className="h-6 w-6 text-green-500" />
+                <MapPin className="h-6 w-6 bg-black" />
               </div>
               <div className="ml-4">
                 <p className="text-sm text-gray-400">Predictions</p>
@@ -663,7 +672,7 @@ const adaptPredictionsData = (predictionsData) => {
           <div className="p-5">
             <div className="flex items-center">
               <div className="rounded-full bg-gray-800 p-3">
-                <Activity className="h-6 w-6 text-green-500" />
+                <Activity className="h-6 w-6 bg-black" />
               </div>
               <div className="ml-4">
                 <p className="text-sm text-gray-400">Feedbacks</p>
@@ -697,7 +706,7 @@ const adaptPredictionsData = (predictionsData) => {
           <div className="p-5">
             <div className="flex items-center">
               <div className="rounded-full bg-gray-800 p-3">
-                <Database className="h-6 w-6 text-green-500" />
+                <Database className="h-6 w-6 bg-black" />
               </div>
               <div className="ml-4">
                 <p className="text-sm text-gray-400">Datasets</p>
@@ -720,7 +729,7 @@ const adaptPredictionsData = (predictionsData) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Time Series Chart - Activity Over Time */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             Activity Over Time
           </h3>
           <div className="h-80">
@@ -785,7 +794,7 @@ const adaptPredictionsData = (predictionsData) => {
   
         {/* User Distribution Chart */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             User Role Distribution
           </h3>
           <div className="h-80">
@@ -854,7 +863,7 @@ const adaptPredictionsData = (predictionsData) => {
   
         {/* Feedback Distribution Chart */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             Feedback Rating Distribution
           </h3>
           <div className="h-80">
@@ -907,7 +916,7 @@ const adaptPredictionsData = (predictionsData) => {
   
         {/* Feedback Trend Chart */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             Feedback Rating Trend
           </h3>
           <div className="h-80">
@@ -970,7 +979,7 @@ const adaptPredictionsData = (predictionsData) => {
 
         {/* Prediction Status Distribution */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             Prediction Status Distribution
           </h3>
           <div className="h-80">
@@ -1031,7 +1040,7 @@ const adaptPredictionsData = (predictionsData) => {
 
         {/* Dataset Statistics */}
         <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">
-          <h3 className="text-lg font-semibold mb-4 text-green-500">
+          <h3 className="text-lg font-semibold mb-4 bg-black">
             Dataset Statistics
           </h3>
           <div className="h-80 flex flex-col justify-center">
@@ -1112,7 +1121,7 @@ const adaptPredictionsData = (predictionsData) => {
 
       {/* Additional Statistics Section */}
       <div className="mt-8">
-        <h2 className="text-xl font-bold text-green-500 mb-4">System Overview</h2>
+        <h2 className="text-xl font-bold bg-black mb-4">System Overview</h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* User Growth */}
           <div className="bg-gray-900 p-6 rounded-xl shadow-md border border-gray-800">

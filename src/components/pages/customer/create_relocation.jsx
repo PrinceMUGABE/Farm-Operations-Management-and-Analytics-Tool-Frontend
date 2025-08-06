@@ -38,6 +38,7 @@ import {
 } from "recharts";
 
 import mapData from "../customer/mapData.json";
+import img from "../../../assets/pictures/Sorghum-1.jpg";
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -107,6 +108,15 @@ const rwandanCrops = [
   "Chili Peppers",
   "Vanilla",
 ];
+
+
+const backgroundStyle = {
+  backgroundImage: `url(${img})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundAttachment: 'fixed',
+  backgroundRepeat: 'no-repeat',
+};
 
 function Farmer_Manage_predictions() {
   const [predictions, setPredictions] = useState([]);
@@ -407,20 +417,20 @@ function Farmer_Manage_predictions() {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {/* Total Predictions Card */}
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
+        <div className="bg-gradient-to-br from-gray-300 to-gray-400 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
           <div className="p-3 rounded-full bg-blue-900 bg-opacity-30 mr-4">
             <FontAwesomeIcon icon={faLeaf} className="text-blue-400 text-xl" />
           </div>
           <div>
-            <p className="text-gray-400 text-sm">Total Predictions</p>
-            <h3 className="text-2xl font-bold text-white">
+            <p className="text-black font-bold text-sm">Total Predictions</p>
+            <h3 className="text-2xl font-bold text-black">
               {totalPredictions}
             </h3>
           </div>
         </div>
 
         {/* Unique Crops Card */}
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
+        <div className="bg-gradient-to-br from-gray-300 to-gray-400 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
           <div className="p-3 rounded-full bg-purple-900 bg-opacity-30 mr-4">
             <FontAwesomeIcon
               icon={faSeedling}
@@ -428,14 +438,14 @@ function Farmer_Manage_predictions() {
             />
           </div>
           <div>
-            <p className="text-gray-400 text-sm">Unique Crops</p>
-            <h3 className="text-2xl font-bold text-white">{uniqueCrops}</h3>
+            <p className="text-black font-bold text-sm">Unique Crops</p>
+            <h3 className="text-2xl font-bold text-black">{uniqueCrops}</h3>
           </div>
         </div>
 
         {/* Season Distribution Card */}
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-lg shadow-lg border border-gray-700">
-          <p className="text-gray-400 text-sm mb-2">Season Distribution</p>
+        <div className="bg-gradient-to-br from-gray-300 to-gray-400 p-6 rounded-lg shadow-lg border border-gray-700">
+          <p className="text-black font-bold text-sm mb-2">Season Distribution</p>
           <div className="flex justify-between items-center">
             <div className="flex flex-col">
               {Object.entries(seasonCounts).map(([season, count], index) => (
@@ -444,7 +454,7 @@ function Farmer_Manage_predictions() {
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                   ></div>
-                  <span className="text-xs text-gray-300 ml-2">
+                  <span className="text-xs text-black ml-2">
                     {season.replace("_", " ")}: {count}
                   </span>
                 </div>
@@ -474,23 +484,23 @@ function Farmer_Manage_predictions() {
                       .join(", ")})`,
                   }}
                 ></div>
-                <div className="absolute inset-2 rounded-full bg-gray-900"></div>
+                <div className="absolute inset-2 rounded-full bg-white"></div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Average Yield Card */}
-        <div className="bg-gradient-to-br from-gray-900 to-gray-800 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
+        <div className="bg-gradient-to-br from-gray-300 to-gray-400 p-6 rounded-lg shadow-lg border border-gray-700 flex items-center">
           <div className="p-3 rounded-full bg-green-900 bg-opacity-30 mr-4">
             <FontAwesomeIcon
               icon={faChartPie}
-              className="text-green-400 text-xl"
+              className="text-black text-xl"
             />
           </div>
           <div>
-            <p className="text-gray-400 text-sm">Avg. Expected Yield</p>
-            <h3 className="text-2xl font-bold text-white">
+            <p className="text-black font-bold text-sm">Avg. Expected Yield</p>
+            <h3 className="text-2xl font-bold text-black">
               {averageYield.toFixed(2)} t/ha
             </h3>
           </div>
@@ -510,12 +520,12 @@ function Farmer_Manage_predictions() {
     const uniqueSectors = [...new Set(predictions.map((p) => p.sector))];
 
     return (
-      <div className="bg-gray-900 p-4 rounded-lg shadow-lg border border-gray-700 mb-6">
+      <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-700 mb-6">
         <div
           className="flex justify-between items-center cursor-pointer"
           onClick={() => setIsFilterExpanded(!isFilterExpanded)}
         >
-          <h3 className="text-gray-200 font-medium">Advanced Filters</h3>
+          <h3 className="text-black font-medium">Advanced Filters</h3>
           <button className="text-gray-400">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -537,11 +547,11 @@ function Farmer_Manage_predictions() {
         {isFilterExpanded && (
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-gray-300 mb-2 text-sm">Season</label>
+              <label className="block text-black mb-2 text-sm">Season</label>
               <select
                 value={filterSeason}
                 onChange={(e) => setFilterSeason(e.target.value)}
-                className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300 text-sm"
+                className="w-full p-2 bg-white border border-gray-700 rounded text-black text-sm"
               >
                 <option value="all">All Seasons</option>
                 <option value="long_rainy">Long Rainy</option>
@@ -552,11 +562,11 @@ function Farmer_Manage_predictions() {
             </div>
 
             <div>
-              <label className="block text-gray-300 mb-2 text-sm">Crop</label>
+              <label className="block text-black mb-2 text-sm">Crop</label>
               <select
                 value={filterCrop}
                 onChange={(e) => setFilterCrop(e.target.value)}
-                className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300 text-sm"
+                className="w-full p-2 bg-white border border-gray-700 rounded text-black text-sm"
               >
                 <option value="">All Crops</option>
                 {uniqueCrops.map((crop) => (
@@ -568,13 +578,13 @@ function Farmer_Manage_predictions() {
             </div>
 
             <div>
-              <label className="block text-gray-300 mb-2 text-sm">
+              <label className="block text-black mb-2 text-sm">
                 District
               </label>
               <select
                 value={filterDistrict}
                 onChange={(e) => setFilterDistrict(e.target.value)}
-                className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300 text-sm"
+                className="w-full p-2 bg-white border border-gray-700 rounded text-black text-sm"
               >
                 <option value="">All Districts</option>
                 {uniqueDistricts.map((district) => (
@@ -586,11 +596,11 @@ function Farmer_Manage_predictions() {
             </div>
 
             <div>
-              <label className="block text-gray-300 mb-2 text-sm">Sector</label>
+              <label className="block text-black mb-2 text-sm">Sector</label>
               <select
                 value={filterSector}
                 onChange={(e) => setFilterSector(e.target.value)}
-                className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300 text-sm"
+                className="w-full p-2 bg-whiteborder border-gray-700 rounded text-black text-sm"
               >
                 <option value="">All Sectors</option>
                 {uniqueSectors.map((sector) => (
@@ -629,8 +639,8 @@ function Farmer_Manage_predictions() {
     if (!recentPredictions.length) return null;
 
     return (
-      <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700 mb-6">
-        <h3 className="text-lg font-semibold mb-4 text-green-400 flex items-center">
+      <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-700 mb-6">
+        <h3 className="text-lg font-semibold mb-4 text-black flex items-center">
           <FontAwesomeIcon icon={faLeaf} className="mr-2" />
           Recent Predictions
         </h3>
@@ -640,15 +650,15 @@ function Farmer_Manage_predictions() {
               <div key={prediction.id} className="flex">
                 <div className="mr-4 flex flex-col items-center">
                   <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <div className="w-0.5 h-full bg-gray-700"></div>
+                  <div className="w-0.5 h-full bg-gray-300"></div>
                 </div>
-                <div className="flex-1 bg-gray-800 p-3 rounded-lg border border-gray-700">
+                <div className="flex-1 bg-gray-400 p-3 rounded-lg border border-gray-700">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-medium text-gray-200">
+                      <h4 className="font-medium text-black">
                         {prediction.crop} Prediction
                       </h4>
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-black">
                         {prediction.sector}, {prediction.district} | Season:{" "}
                         {prediction.season.replace("_", " ")}
                       </p>
@@ -657,8 +667,8 @@ function Farmer_Manage_predictions() {
                       {new Date(prediction.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  <div className="mt-2 text-sm text-gray-300">
-                    <span className="text-green-400">Expected yield:</span>{" "}
+                  <div className="mt-2 text-sm text-black">
+                    <span className="text-black">Expected yield:</span>{" "}
                     {prediction.expected_yield_tons_per_ha} tons/ha
                   </div>
                 </div>
@@ -728,7 +738,7 @@ function Farmer_Manage_predictions() {
     return (
       <div className="w-full lg:w-1/3 space-y-6">
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
+          <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-800 h-72">
             <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
               <FontAwesomeIcon icon={faChartPie} className="mr-2" />
               Soil Type Distribution
@@ -773,7 +783,7 @@ function Farmer_Manage_predictions() {
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
+          <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-800 h-72">
             <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
               <FontAwesomeIcon icon={faSeedling} className="mr-2" />
               Expected Yield by Crop
@@ -808,7 +818,7 @@ function Farmer_Manage_predictions() {
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72 mt-6">
+          <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-800 h-72 mt-6">
             <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
               <FontAwesomeIcon icon={faWater} className="mr-2" />
               Water Requirements by Crop
@@ -903,7 +913,7 @@ function Farmer_Manage_predictions() {
           className="fixed inset-0 bg-black opacity-50"
           onClick={() => setViewDetailsModalOpen(false)}
         ></div>
-        <div className="bg-gray-900 rounded-lg shadow-xl p-6 z-50 w-full max-w-4xl border border-gray-800 max-h-[90vh] overflow-y-auto">
+        <div className="bg-white rounded-lg shadow-xl p-6 z-50 w-full max-w-4xl border border-gray-800 max-h-[90vh] overflow-y-auto">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-bold text-green-500">
               Prediction Details
@@ -1129,9 +1139,9 @@ function Farmer_Manage_predictions() {
   // Render the data table
   const renderDataTable = () => {
     return (
-      <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700">
+      <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-700">
         <div className="flex flex-col lg:flex-row justify-between items-center mb-6">
-          <h3 className="text-xl font-bold text-green-400 mb-4 lg:mb-0">
+          <h3 className="text-xl font-bold text-black mb-4 lg:mb-0">
             Crop Predictions
           </h3>
 
@@ -1233,25 +1243,25 @@ function Farmer_Manage_predictions() {
                     key={prediction.id}
                     className="border-t border-gray-700 hover:bg-gray-800"
                   >
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.crop}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.season.replace("_", " ")}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.district}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.sector}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.soil_type}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.altitude}
                     </td>
-                    <td className="px-4 py-3 text-gray-300">
+                    <td className="px-4 py-3 text-black">
                       {prediction.expected_yield_tons_per_ha} t/ha
                     </td>
                     <td className="px-4 py-3 text-center">
@@ -1447,8 +1457,8 @@ function Farmer_Manage_predictions() {
     const uniqueCrops = [...new Set(predictions.map((p) => p.crop))];
 
     return (
-      <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-700 w-full lg:w-2/3">
-        <h3 className="text-lg font-semibold mb-4 text-green-400 flex items-center">
+      <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-400 w-full lg:w-2/3">
+        <h3 className="text-lg font-semibold mb-4 text-black flex items-center">
           <FontAwesomeIcon icon={faLeaf} className="mr-2" />
           Crop Distribution by District
         </h3>
@@ -1456,21 +1466,21 @@ function Farmer_Manage_predictions() {
           <div className="w-full md:w-3/4 h-96 relative">
             {/* This is a placeholder for the map. In a real implementation, you would
                  use a mapping library like Leaflet or Google Maps to render a real map */}
-            <div className="w-full h-full bg-gray-800 rounded-lg border border-gray-700 p-4">
-              <div className="text-center text-gray-400 italic">
+            <div className="w-full h-full bg-gray-400 rounded-lg border border-gray-700 p-4">
+              <div className="text-center text-black italic">
                 Map placeholder - Rwanda districts would be displayed here with
                 color coding for dominant crops in each district
               </div>
               <div className="mt-4">
-                <h4 className="text-sm font-medium text-gray-300 mb-2">
+                <h4 className="text-sm font-medium text-black mb-2">
                   District Highlights:
                 </h4>
                 <ul className="space-y-2">
                   {Object.entries(dominantCropByDistrict).map(
                     ([district, data]) => (
                       <li key={district} className="flex justify-between">
-                        <span className="text-gray-400">{district}:</span>
-                        <span className="text-green-400">
+                        <span className="text-black">{district}:</span>
+                        <span className="text-green-900">
                           {data.crop} ({data.count} predictions)
                         </span>
                       </li>
@@ -1481,8 +1491,8 @@ function Farmer_Manage_predictions() {
             </div>
           </div>
           <div className="w-full md:w-1/4 pl-0 md:pl-4 mt-4 md:mt-0">
-            <div className="bg-gray-800 p-4 rounded-lg border border-gray-700 h-full">
-              <h4 className="text-sm font-medium text-gray-300 mb-3">Legend</h4>
+            <div className="bg-gray-400 p-4 rounded-lg border border-gray-700 h-full">
+              <h4 className="text-sm font-medium text-black mb-3">Legend</h4>
               <div className="space-y-2">
                 {uniqueCrops.map((crop, index) => (
                   <div key={crop} className="flex items-center">
@@ -1490,7 +1500,7 @@ function Farmer_Manage_predictions() {
                       className="w-4 h-4 rounded-full mr-2"
                       style={{ backgroundColor: COLORS[index % COLORS.length] }}
                     ></div>
-                    <span className="text-gray-300 text-sm">{crop}</span>
+                    <span className="text-black text-sm">{crop}</span>
                   </div>
                 ))}
               </div>
@@ -1584,7 +1594,7 @@ function Farmer_Manage_predictions() {
           className="fixed inset-0 bg-black opacity-50"
           onClick={() => setIsModalOpen(false)}
         ></div>
-        <div className="bg-gray-900 rounded-lg shadow-xl p-6 z-50 w-full max-w-4xl border border-gray-800 max-h-[90vh] overflow-y-auto">
+        <div className="bg-white rounded-lg shadow-xl p-6 z-50 w-full max-w-4xl border border-gray-800 max-h-[90vh] overflow-y-auto">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-xl font-bold text-green-500">
               {isEditMode ? "Update Prediction" : "Add New Prediction"}
@@ -1992,12 +2002,15 @@ function Farmer_Manage_predictions() {
   };
 
   return (
-    <div className="p-6 bg-gray-950 min-h-screen">
+    <div 
+    className="min-h-screen"
+    style={backgroundStyle}
+  >
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-green-500">
+        <h1 className="text-2xl font-bold text-black">
           Crop Prediction Management
         </h1>
-        <p className="text-gray-400">
+        <p className="text-black">
           Manage and analyze crop recommendations and predictions
         </p>
       </div>

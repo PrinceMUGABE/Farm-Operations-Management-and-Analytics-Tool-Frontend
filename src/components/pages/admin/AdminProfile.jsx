@@ -3,6 +3,16 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { User, Phone, Mail, Clock, Edit, Save, X, ArrowLeft } from 'lucide-react';
 import profileImage from '../../../assets/pictures/minagri.jpg';
+import img from "../../../assets/pictures/Sorghum-1.jpg";
+
+
+const backgroundStyle = {
+  backgroundImage: `url(${img})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundAttachment: 'fixed',
+  backgroundRepeat: 'no-repeat',
+};
 
 function AdminProfile() {
   const { id } = useParams();
@@ -184,36 +194,45 @@ function AdminProfile() {
   };
 
   if (!userData) {
-    return (
-      <section className="bg-gray-800 min-h-screen flex items-center justify-center">
-        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${profileImage})` }}></div>
-        <div className="text-white text-xl flex items-center z-10">
-          <svg className="animate-spin h-8 w-8 mr-3 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          Loading your profile...
-        </div>
-      </section>
-    );
-  }
+  return (
+    <div 
+      className="min-h-screen flex items-center justify-center"
+      style={backgroundStyle}
+    >
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black bg-opacity-70 -z-10"></div>
+      
+      <div className="text-green-100 text-xl flex items-center z-10">
+        <svg className="animate-spin h-8 w-8 mr-3 text-green-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Loading your profile...
+      </div>
+    </div>
+  );
+}
 
   return (
-    <section className="bg-gray-800 min-h-screen flex items-center justify-center px-4 py-16">
-      {/* Background overlay with image */}
-      {/* <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${profileImage})` }}></div> */}
+  <div 
+    className="min-h-screen flex items-center justify-center px-4 py-16"
+    style={backgroundStyle}
+  >
+    {/* Dark overlay for better readability */}
+    <div className="absolute inset-0 bg-black bg-opacity-70 -z-10"></div>
+    
+    {/* Content container with semi-transparent background */}
+    <div className="container mx-auto max-w-2xl z-10 bg-gray-400 bg-opacity-90 rounded-lg p-6">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold text-white mb-2">
+          Admin Profile
+        </h2>
+        <p className="text-gray-300 max-w-md mx-auto">
+          View and manage your account information
+        </p>
+      </div>
 
-      <div className="container mx-auto max-w-2xl z-10">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">
-            Admin Profile
-          </h2>
-          <p className="text-gray-300 max-w-md mx-auto">
-            View and manage your account information
-          </p>
-        </div>
-
-        <div className="bg-gray-900 rounded-lg shadow-xl overflow-hidden">
+      <div className="bg-gray-700 rounded-lg shadow-xl overflow-hidden">
           <div className="p-6 bg-green-600 text-white">
             <h3 className="text-xl font-semibold flex items-center gap-2">
               <User className="h-5 w-5" />
@@ -234,43 +253,43 @@ function AdminProfile() {
             {!isEditing ? (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 gap-4">
-                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg flex items-start">
+                  <div className="p-4 bg-white border border-gray-700 rounded-lg flex items-start">
                     <div className="p-2 bg-gray-700 rounded-full mr-4">
                       <Phone className="h-5 w-5 text-green-500" />
                     </div>
                     <div>
                       <span className="text-gray-400 text-sm block">Phone Number</span>
-                      <span className="text-white text-lg">{userData.phone || userData.phone_number}</span>
+                      <span className="text-green-700 text-lg">{userData.phone || userData.phone_number}</span>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg flex items-start">
+                  <div className="p-4 bg-white border border-gray-700 rounded-lg flex items-start">
                     <div className="p-2 bg-gray-700 rounded-full mr-4">
                       <Mail className="h-5 w-5 text-green-500" />
                     </div>
                     <div>
                       <span className="text-gray-400 text-sm block">Email Address</span>
-                      <span className="text-white text-lg">{userData.email}</span>
+                      <span className="text-green-700 text-lg">{userData.email}</span>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg flex items-start">
+                  <div className="p-4 bg-white border border-gray-700 rounded-lg flex items-start">
                     <div className="p-2 bg-gray-700 rounded-full mr-4">
                       <User className="h-5 w-5 text-green-500" />
                     </div>
                     <div>
                       <span className="text-gray-400 text-sm block">Role</span>
-                      <span className="text-white text-lg capitalize">{userData.role}</span>
+                      <span className="text-green-700 text-lg capitalize">{userData.role}</span>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-gray-800 border border-gray-700 rounded-lg flex items-start">
+                  <div className="p-4 bg-white border border-gray-700 rounded-lg flex items-start">
                     <div className="p-2 bg-gray-700 rounded-full mr-4">
                       <Clock className="h-5 w-5 text-green-500" />
                     </div>
                     <div>
                       <span className="text-gray-400 text-sm block">Member Since</span>
-                      <span className="text-white text-lg">
+                      <span className="text-green-700 text-lg">
                         {new Date(userData.created_at).toLocaleDateString()} at {new Date(userData.created_at).toLocaleTimeString()}
                       </span>
                     </div>
@@ -308,7 +327,7 @@ function AdminProfile() {
                         value={formData.phone_number}
                         onChange={handleChange}
                         placeholder="e.g., 0781234567"
-                        className="w-full p-3 pl-10 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600"
+                        className="w-full p-3 pl-10 bg-white border border-gray-700 rounded-md text-green-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600"
                         required
                       />
                     </div>
@@ -332,7 +351,7 @@ function AdminProfile() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="e.g., example@gmail.com"
-                        className="w-full p-3 pl-10 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600"
+                        className="w-full p-3 pl-10 bg-white border border-gray-700 rounded-md text-green-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600"
                         required
                       />
                     </div>
@@ -355,7 +374,7 @@ function AdminProfile() {
                         name="role"
                         value={formData.role}
                         readOnly
-                        className="w-full p-3 pl-10 bg-gray-800 border border-gray-700 rounded-md text-gray-400 cursor-not-allowed"
+                        className="w-full p-3 pl-10 bg-white border border-gray-700 rounded-md text-gray-400 cursor-not-allowed"
                         required
                       />
                     </div>
@@ -366,7 +385,7 @@ function AdminProfile() {
                   <button
                     type="button"
                     onClick={handleEditClick}
-                    className="px-6 py-3 text-white bg-gray-700 hover:bg-gray-600 rounded-md transition duration-200 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"
+                    className="px-6 py-3 text-green-700 bg-gray-700 hover:bg-gray-600 rounded-md transition duration-200 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"
                   >
                     <X className="h-5 w-5" />
                     Cancel
@@ -374,11 +393,11 @@ function AdminProfile() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="px-6 py-3 text-white bg-green-600 hover:bg-green-700 rounded-md transition duration-200 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 disabled:opacity-50"
+                    className="px-6 py-3 text-green-700 bg-green-600 hover:bg-green-700 rounded-md transition duration-200 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 disabled:opacity-50"
                   >
                     {isLoading ? (
                       <>
-                        <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin h-5 w-5 text-green-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
@@ -398,7 +417,7 @@ function AdminProfile() {
             <div className="mt-8 text-center">
               <Link
                 to="/admin"
-                className="text-gray-400 hover:text-white flex items-center justify-center gap-1"
+                className="text-gray-400 hover:text-green-700 flex items-center justify-center gap-1"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to dashboard
@@ -407,7 +426,8 @@ function AdminProfile() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
+
   );
 }
 

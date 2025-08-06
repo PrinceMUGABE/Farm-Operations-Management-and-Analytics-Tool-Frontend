@@ -60,21 +60,21 @@ function Sidebar() {
       {/* Mobile Hamburger Button */}
       <button
         onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
-        className="md:hidden fixed top-4 left-4 z-50 text-white bg-gray-800 p-2 rounded-md shadow-lg hover:bg-gray-700 transition-colors"
+        className="md:hidden fixed top-4 left-4 z-50 text-green-700 bg-white p-2 rounded-md shadow-lg hover:bg-gray-700 transition-colors"
         aria-label="Toggle menu"
       >
         <Menu className="h-6 w-6" />
       </button>
 
       {/* Desktop Sidebar */}
-      <div className="hidden md:flex md:flex-col w-64 fixed left-0 top-0 h-screen bg-gradient-to-b from-gray-900 to-gray-800 shadow-xl z-40">
+      <div className="hidden md:flex md:flex-col w-64 fixed left-0 top-0 h-screen bg-gradient-to-b from-white to-gray-300 shadow-xl z-40">
         {/* Logo and Title Section */}
-        <div className="flex items-center gap-3 px-6 py-6 border-b border-gray-700">
+        <div className="flex items-center gap-3 px-6 py-6 border-b border-white">
           <div className="bg-white p-1 rounded-md">
             <img src={Logo} alt="Logo" className="h-8 w-auto" />
           </div>
           <div>
-            <h2 className="text-white font-bold text-lg">FORMAT</h2>
+            <h2 className="text-green-700 font-bold text-lg">FORMAT</h2>
             <p className="text-gray-400 text-xs">Admin Panel</p>
           </div>
         </div>
@@ -87,8 +87,8 @@ function Sidebar() {
               to={link.path}
               className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 ${
                 isActiveLink(link.path)
-                  ? "bg-green-600/20 text-white font-medium shadow-sm border-l-4 border-green-500"
-                  : "text-gray-300 hover:text-white hover:bg-gray-700/30 border-l-4 border-transparent"
+                  ? "bg-green-600/20 text-green-700 font-medium shadow-sm border-l-4 border-green-500"
+                  : "text-black hover:text-green-700 hover:bg-gray-700/30 border-l-4 border-transparent"
               }`}
             >
               <span className={`${isActiveLink(link.path) ? "text-green-400" : "text-gray-400"}`}>
@@ -104,9 +104,9 @@ function Sidebar() {
           <div className="border-t border-gray-700 pt-4 mt-4">
             <button
               onClick={handleLogout}
-              className="text-gray-300 hover:text-white flex items-center space-x-3 p-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 w-full text-left group"
+              className="text-black hover:text-green-700 flex items-center space-x-3 p-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 w-full text-left group"
             >
-              <LogOut size={20} className="text-gray-400 group-hover:text-red-400" />
+              <LogOut size={20} className="text-green-900 group-hover:text-red-400" />
               <span>Logout</span>
             </button>
           </div>
@@ -115,7 +115,7 @@ function Sidebar() {
 
       {/* Mobile Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full w-72 bg-gradient-to-b from-gray-900 to-gray-800 transform transition-all duration-300 ease-in-out z-50 ${
+        className={`fixed top-0 left-0 h-full w-72 bg-gradient-to-b from-white to-300 transform transition-all duration-300 ease-in-out z-50 ${
           isMobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
         } md:hidden`}
       >
@@ -125,13 +125,13 @@ function Sidebar() {
               <img src={Logo} alt="Logo" className="h-8 w-auto" />
             </div>
             <div>
-              <h2 className="text-white font-bold">AgriTech</h2>
-              <p className="text-gray-400 text-xs">Admin Panel</p>
+              <h2 className="text-green-700 font-bold">AgriTech</h2>
+              <p className="text-black text-xs">Admin Panel</p>
             </div>
           </div>
           <button
             onClick={() => setIsMobileSidebarOpen(false)}
-            className="text-gray-300 hover:text-white focus:outline-none hover:bg-gray-700/50 p-1 rounded-full"
+            className="text-gray-300 hover:text-green-700 focus:outline-none hover:bg-gray-700/50 p-1 rounded-full"
             aria-label="Close menu"
           >
             <X className="h-6 w-6" />
@@ -146,8 +146,8 @@ function Sidebar() {
                 to={link.path}
                 className={`flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 ${
                   isActiveLink(link.path)
-                    ? "bg-green-600/20 text-white font-medium shadow-sm border-l-4 border-green-500"
-                    : "text-gray-300 hover:text-white hover:bg-gray-700/30 border-l-4 border-transparent"
+                    ? "bg-green-600/20 text-green-700 font-medium shadow-sm border-l-4 border-green-500"
+                    : "text-black hover:text-green-700 hover:bg-gray-700/30 border-l-4 border-transparent"
                 }`}
                 onClick={() => setIsMobileSidebarOpen(false)}
               >
@@ -166,7 +166,7 @@ function Sidebar() {
                   handleLogout();
                   setIsMobileSidebarOpen(false);
                 }}
-                className="text-gray-300 hover:text-white flex items-center space-x-3 p-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 w-full text-left group"
+                className="text-gray-300 hover:text-green-700 flex items-center space-x-3 p-3 rounded-lg hover:bg-red-500/10 transition-all duration-200 w-full text-left group"
               >
                 <LogOut size={20} className="text-gray-400 group-hover:text-red-400" />
                 <span>Logout</span>

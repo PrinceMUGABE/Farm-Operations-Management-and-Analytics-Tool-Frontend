@@ -27,6 +27,7 @@ import { MdDashboard } from "react-icons/md";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import Logo from "../../assets/pictures/minagri.jpg";
 
+
 const Customer_Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -76,14 +77,14 @@ const Customer_Header = () => {
   };
 
   return (
-    <nav className="bg-gradient-to-r from-gray-900 to-gray-800 shadow-xl">
+    <nav className="bg-gradient-to-r from-white to-gray-400 shadow-xl">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex justify-between items-center h-20">
           {/* Logo and Brand */}
           <div className="flex items-center">
             <Link to="/customer/vehicles" className="flex items-center">
               <img src={Logo} alt="Logo" className="h-12 w-auto rounded-full mr-2" />
-              <span className="text-white font-bold text-xl hidden sm:block">FORMAT</span>
+              <span className="text-black font-bold text-xl hidden sm:block">FORMAT</span>
             </Link>
           </div>
 
@@ -93,9 +94,9 @@ const Customer_Header = () => {
               <Link
                 key={link.id}
                 to={link.path}
-                className={`text-white flex items-center space-x-2 px-4 py-3 rounded-md transition-all duration-200 ${
+                className={`text-black flex items-center space-x-2 px-4 py-3 rounded-md transition-all duration-200 ${
                   isActive(link.path)
-                    ? "bg-green-600 hover:bg-green-700 text-white font-medium"
+                    ? "bg-green-600 hover:bg-green-700 text-black font-medium"
                     : "hover:bg-gray-700 hover:text-green-400"
                 }`}
               >
@@ -147,7 +148,7 @@ const Customer_Header = () => {
             <div className="relative">
               <button 
                 onClick={toggleDropdown}
-                className="flex items-center text-white space-x-2 rounded-md px-3 py-2 hover:bg-gray-700 transition-colors"
+                className="flex items-center text-black space-x-2 rounded-md px-3 py-2 hover:bg-gray-700 transition-colors"
               >
                 <FaUserCircle className="text-xl" />
                 <span className="font-medium">{userName}</span>
@@ -195,18 +196,18 @@ const Customer_Header = () => {
 
       {/* Mobile Navigation */}
       <div
-        className={`fixed top-0 right-0 h-full w-72 bg-gradient-to-b from-gray-900 to-gray-800 transform transition-transform duration-300 ease-in-out z-50 ${
+        className={`fixed top-0 right-0 h-full w-72 bg-gradient-to-b from-white to-gray-400 transform transition-transform duration-300 ease-in-out z-50 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex justify-between items-center p-4 border-b border-gray-700">
           <div className="flex items-center">
             <img src={Logo} alt="Logo" className="h-10 w-auto mr-2" />
-            <h2 className="text-white text-lg font-semibold">VehicleMove</h2>
+            <h2 className="text-black text-lg font-semibold">VehicleMove</h2>
           </div>
           <button
             onClick={() => setIsOpen(false)}
-            className="text-white hover:text-green-400 focus:outline-none p-2 rounded-full hover:bg-gray-700"
+            className="text-black hover:text-green-400 focus:outline-none p-2 rounded-full hover:bg-gray-700"
           >
             <X className="h-6 w-6" />
           </button>
@@ -215,11 +216,11 @@ const Customer_Header = () => {
         {/* User Info in Mobile Menu */}
         <div className="p-4 border-b border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="bg-gray-700 rounded-full p-2">
-              <FaUserCircle className="text-white text-2xl" />
+            <div className="bg-gray-400 rounded-full p-2">
+              <FaUserCircle className="text-black text-2xl" />
             </div>
             <div>
-              <p className="text-white font-medium">{userName}</p>
+              {/* <p className="text-white font-medium">{userName}</p> */}
               <p className="text-gray-400 text-sm">{phone}</p>
             </div>
           </div>
@@ -230,7 +231,7 @@ const Customer_Header = () => {
             <Link
               key={link.id}
               to={link.path}
-              className={`text-white flex items-center space-x-3 p-3 rounded-md transition-colors duration-200 mb-2 ${
+              className={`text-black flex items-center space-x-3 p-3 rounded-md transition-colors duration-200 mb-2 ${
                 isActive(link.path)
                   ? "bg-green-600 hover:bg-green-700"
                   : "hover:bg-gray-700"
@@ -249,7 +250,7 @@ const Customer_Header = () => {
               handleLogout();
               setIsOpen(false);
             }}
-            className="text-white hover:text-green-400 flex items-center space-x-3 p-3 rounded-md hover:bg-gray-700 transition-colors duration-200"
+            className="text-black hover:text-green-400 flex items-center space-x-3 p-3 rounded-md hover:bg-gray-700 transition-colors duration-200"
           >
             <LogOut className="h-5 w-5" />
             <span>Logout</span>

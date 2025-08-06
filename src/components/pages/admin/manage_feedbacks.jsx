@@ -40,6 +40,7 @@ import {
   BarChart,
   Bar,
 } from "recharts";
+import img from "../../../assets/pictures/Sorghum-1.jpg";
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -58,7 +59,7 @@ class ErrorBoundary extends React.Component {
           <h3 className="font-semibold">Something went wrong</h3>
           <button
             onClick={() => window.location.reload()}
-            className="mt-2 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+            className="mt-2 px-4 py-2 bg-green-600 text-gray-700 rounded-md hover:bg-green-700"
           >
             Refresh Page
           </button>
@@ -68,6 +69,14 @@ class ErrorBoundary extends React.Component {
     return this.props.children;
   }
 }
+
+const backgroundStyle = {
+  backgroundImage: `url(${img})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundAttachment: 'fixed',
+  backgroundRepeat: 'no-repeat',
+};
 
 function Admin_Manage_Feedbacks() {
   const [feedbackData, setFeedbackData] = useState([]);
@@ -480,7 +489,7 @@ function Admin_Manage_Feedbacks() {
       <div className="w-full lg:w-1/3 space-y-6">
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-gray-900 p-4 rounded-lg shadow-lg border border-gray-800">
+          <div className="bg-gray-300 p-4 rounded-lg shadow-lg border border-gray-800">
             <h3 className="text-xs uppercase font-semibold text-gray-500 mb-1">
               Average Rating
             </h3>
@@ -494,7 +503,7 @@ function Admin_Manage_Feedbacks() {
             </div>
           </div>
 
-          <div className="bg-gray-900 p-4 rounded-lg shadow-lg border border-gray-800">
+          <div className="bg-gray-300 p-4 rounded-lg shadow-lg border border-gray-800">
             <h3 className="text-xs uppercase font-semibold text-gray-500 mb-1">
               Total Feedbacks
             </h3>
@@ -505,8 +514,8 @@ function Admin_Manage_Feedbacks() {
         </div>
 
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
-            <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
+          <div className="bg-gray-300 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
+            <h3 className="text-sm font-semibold mb-4 text-black flex items-center">
               <FontAwesomeIcon icon={faStar} className="mr-2" />
               Rating Distribution
             </h3>
@@ -549,9 +558,9 @@ function Admin_Manage_Feedbacks() {
           </div>
         </ErrorBoundary>
 
-        <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
-            <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
+        {/* <ErrorBoundary>
+          <div className="bg-gray-300 p-6 rounded-lg shadow-lg border border-gray-800 h-72">
+            <h3 className="text-sm font-semibold mb-4 text-black flex items-center">
               <FontAwesomeIcon icon={faChartPie} className="mr-2" />
               Average Rating Trend
             </h3>
@@ -587,8 +596,8 @@ function Admin_Manage_Feedbacks() {
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <div className="bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-800 h-80">
-            <h3 className="text-sm font-semibold mb-4 text-green-400 flex items-center">
+          <div className="bg-gray-300 p-6 rounded-lg shadow-lg border border-gray-800 h-80">
+            <h3 className="text-sm font-semibold mb-4 text-black flex items-center">
               <FontAwesomeIcon icon={faMapMarkerAlt} className="mr-2" />
               Top predictions (Avg Rating)
             </h3>
@@ -632,7 +641,7 @@ function Admin_Manage_Feedbacks() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </ErrorBoundary>
+        </ErrorBoundary> */}
       </div>
     );
   };
@@ -640,14 +649,14 @@ function Admin_Manage_Feedbacks() {
   const renderFilterPanel = () => {
     return (
       <div
-        className={`bg-gray-800 p-4 rounded-lg shadow-lg border border-gray-700 mb-4 ${
+        className={`bg-gray-300 p-4 rounded-lg shadow-lg border border-gray-700 mb-4 ${
           isFilterPanelOpen ? "block" : "hidden"
         }`}
       >
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Rating filters */}
           <div>
-            <h4 className="text-gray-300 font-semibold mb-2 flex items-center">
+            <h4 className="text-black font-semibold mb-2 flex items-center">
               <FontAwesomeIcon icon={faStar} className="mr-2 text-yellow-400" />
               Rating
             </h4>
@@ -656,10 +665,10 @@ function Admin_Manage_Feedbacks() {
                 <button
                   key={rating}
                   onClick={() => handleFilterChange("rating", rating)}
-                  className={`px-3 py-1 rounded-full flex items-center ${
+                  className={`px-3 py-1 rounded-full flex text-black items-center ${
                     filterConfig.rating.includes(rating)
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-700 text-gray-300"
+                      ? "bg-green-600 text-gray-700"
+                      : "bg-gray-300 text-black"
                   }`}
                 >
                   {rating}{" "}
@@ -677,31 +686,31 @@ function Admin_Manage_Feedbacks() {
             <h4 className="text-gray-300 font-semibold mb-2 flex items-center">
               <FontAwesomeIcon
                 icon={faCalendarAlt}
-                className="mr-2 text-blue-400"
+                className="mr-2 text-black"
               />
               Date Range
             </h4>
             <div className="space-y-2">
               <div>
-                <label className="text-xs text-gray-400 block mb-1">From</label>
+                <label className="text-xs text-black block mb-1">From</label>
                 <input
                   type="date"
                   value={filterConfig.dateRange.start}
                   onChange={(e) =>
                     handleFilterChange("dateRange", { start: e.target.value })
                   }
-                  className="w-full p-2 bg-gray-700 border border-gray-600 rounded text-gray-300 text-sm"
+                  className="w-full p-2 bg-gray-300 border border-gray-600 rounded text-black text-sm"
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 block mb-1">To</label>
+                <label className="text-xs text-black block mb-1">To</label>
                 <input
                   type="date"
                   value={filterConfig.dateRange.end}
                   onChange={(e) =>
                     handleFilterChange("dateRange", { end: e.target.value })
                   }
-                  className="w-full p-2 bg-gray-700 border border-gray-600 rounded text-gray-300 text-sm"
+                  className="w-full p-2 bg-gray-300 border border-gray-600 rounded text-black text-sm"
                 />
               </div>
             </div>
@@ -709,17 +718,17 @@ function Admin_Manage_Feedbacks() {
 
           {/* Relocation filter */}
           <div>
-            <h4 className="text-gray-300 font-semibold mb-2 flex items-center">
+            <h4 className="text-black font-semibold mb-2 flex items-center">
               <FontAwesomeIcon
                 icon={faMapMarkerAlt}
-                className="mr-2 text-green-400"
+                className="mr-2 text-black"
               />
               Relocation Route
             </h4>
             <select
               value={filterConfig.relocation}
               onChange={(e) => handleFilterChange("relocation", e.target.value)}
-              className="w-full p-2 bg-gray-700 border border-gray-600 rounded text-gray-300"
+              className="w-full p-2 bg-gray-300 border border-gray-600 rounded text-black"
             >
               <option value="">All Seasons</option>
               {relocations.map((relocation) => (
@@ -734,7 +743,7 @@ function Admin_Manage_Feedbacks() {
           <div className="flex items-end">
             <button
               onClick={resetFilters}
-              className="px-4 py-2 bg-gray-700 text-gray-300 rounded hover:bg-gray-600 transition w-full"
+              className="px-4 py-2 bg-gray-300 text-gray-300 rounded hover:bg-gray-600 transition w-full"
             >
               Reset Filters
             </button>
@@ -757,14 +766,14 @@ function Admin_Manage_Feedbacks() {
           }`}
           onClick={() => setIsModalOpen(false)}
         ></div>
-        <div className="bg-gray-900 rounded-lg shadow-xl p-6 z-50 w-96 border border-gray-800">
-          <h2 className="text-xl font-bold mb-4 text-green-500">
+        <div className="bg-gray-300 rounded-lg shadow-xl p-6 z-50 w-96 border border-gray-800">
+          <h2 className="text-xl font-bold mb-4 text-black">
             {currentFeedback ? "Update Feedback" : "Add New Feedback"}
           </h2>
           <form onSubmit={handleAddUpdateFeedback}>
             <div className="space-y-4">
               <div>
-                <label className="block text-gray-300 mb-2">Rating (1-5)</label>
+                <label className="block text-black mb-2">Rating (1-5)</label>
                 <div className="flex items-center space-x-1 mb-2">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <div key={star} className="text-2xl text-yellow-400">
@@ -776,7 +785,7 @@ function Admin_Manage_Feedbacks() {
                   name="rating"
                   defaultValue={currentFeedback?.rating || 5}
                   required
-                  className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300"
+                  className="w-full p-2 bg-gray-300 border border-gray-700 rounded text-black"
                 >
                   <option value={1}>1 Star</option>
                   <option value={2}>2 Stars</option>
@@ -786,12 +795,12 @@ function Admin_Manage_Feedbacks() {
                 </select>
               </div>
               <div>
-                <label className="block text-gray-300 mb-2">Prediction</label>
+                <label className="block text-black mb-2">Prediction</label>
                 <select
                   name="relocation"
                   defaultValue={currentFeedback?.relocation?.id || ""}
                   required
-                  className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300"
+                  className="w-full p-2 bg-gray-300 border border-gray-700 rounded text-black"
                 >
                   {relocations.map((relocation) => (
                     <option key={relocation.id} value={relocation.id}>
@@ -801,13 +810,13 @@ function Admin_Manage_Feedbacks() {
                 </select>
               </div>
               <div>
-                <label className="block text-gray-300 mb-2">Comment</label>
+                <label className="block text-black mb-2">Comment</label>
                 <textarea
                   name="comment"
                   defaultValue={currentFeedback?.comment || ""}
                   required
                   rows={4}
-                  className="w-full p-2 bg-gray-800 border border-gray-700 rounded text-gray-300"
+                  className="w-full p-2 bg-gray-300 border border-gray-700 rounded text-black"
                 ></textarea>
               </div>
             </div>
@@ -818,7 +827,7 @@ function Admin_Manage_Feedbacks() {
                 onClick={() => {
                   setIsModalOpen(false);
                 }}
-                className="px-4 py-2 bg-gray-700 text-white rounded hover:bg-gray-600"
+                className="px-4 py-2 bg-gray-900 text-white rounded hover:bg-red-600"
               >
                 Cancel
               </button>
@@ -852,18 +861,18 @@ function Admin_Manage_Feedbacks() {
           }`}
           onClick={() => setIsCommentModalOpen(false)}
         ></div>
-        <div className="bg-gray-900 rounded-lg shadow-xl p-6 z-50 w-full max-w-lg border border-gray-800">
+        <div className="bg-gray-300 rounded-lg shadow-xl p-6 z-50 w-full max-w-lg border border-gray-800">
           <h2 className="text-xl font-bold mb-4 text-green-500 flex items-center">
             <FontAwesomeIcon icon={faComment} className="mr-2" />
             Feedback Comment
           </h2>
-          <div className="bg-gray-800 p-4 rounded-lg border border-gray-700 max-h-96 overflow-y-auto">
+          <div className="bg-gray-300 p-4 rounded-lg border border-gray-700 max-h-96 overflow-y-auto">
             <p className="text-gray-300 whitespace-pre-wrap">{commentToView}</p>
           </div>
           <div className="flex justify-end mt-6">
             <button
               onClick={() => setIsCommentModalOpen(false)}
-              className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+              className="px-4 py-2 bg-green-600 text-gray-700 rounded hover:bg-green-700"
             >
               Close
             </button>
@@ -874,7 +883,10 @@ function Admin_Manage_Feedbacks() {
   };
 
   return (
-    <div className="container bg-gray-800 px-4 py-8 mx-auto">
+     <div 
+    className="min-h-screen"
+    style={backgroundStyle}
+  >
       {message && (
         <div
           className={`p-4 mb-4 rounded-lg ${
@@ -890,7 +902,7 @@ function Admin_Manage_Feedbacks() {
       <div className="flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-6">
         <div className="w-full lg:w-2/3 space-y-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
-            <h1 className="text-2xl font-bold text-green-400">
+            <h1 className="text-2xl font-bold text-black">
               Manage Feedbacks
             </h1>
 
@@ -898,12 +910,12 @@ function Admin_Manage_Feedbacks() {
               <div className="relative">
                 <button
                   onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
-                  className="flex items-center px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition"
+                  className="flex items-center text-black px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-300 transition"
                 >
                   <FontAwesomeIcon icon={faFilter} className="mr-2" />
                   Filters
                   {activeFilters > 0 && (
-                    <span className="ml-2 px-2 py-0.5 bg-green-500 text-white text-xs rounded-full">
+                    <span className="ml-2 px-2 py-0.5 bg-green-500 text-gray-700 text-xs rounded-full">
                       {activeFilters}
                     </span>
                   )}
@@ -917,7 +929,7 @@ function Admin_Manage_Feedbacks() {
                     placeholder="Search feedbacks..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="px-4 py-2 bg-gray-800 rounded-lg pr-10 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent w-full"
+                    className="px-4 py-2 text-gray-700 bg-gray-300 rounded-lg pr-10 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent w-full"
                   />
                   <FontAwesomeIcon
                     icon={faSearch}
@@ -929,13 +941,13 @@ function Admin_Manage_Feedbacks() {
               <div className="relative">
                 <button
                   onClick={() => setDownloadMenuVisible(!downloadMenuVisible)}
-                  className="flex items-center px-4 py-2 bg-gray-800 rounded-lg hover:bg-gray-700 transition"
+                  className="flex items-center px-4 text-black py-2 bg-gray-300 rounded-lg hover:bg-gray-300 transition"
                 >
                   <FontAwesomeIcon icon={faDownload} className="mr-2" />
                   Export
                 </button>
                 {downloadMenuVisible && (
-                  <div className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg z-10 border border-gray-700">
+                  <div className="absolute right-0 mt-2 w-48 bg-gray-300 rounded-md shadow-lg z-10 border border-gray-700">
                     <div className="py-1">
                       {Object.entries(handleDownload).map(
                         ([format, handler]) => (
@@ -945,7 +957,7 @@ function Admin_Manage_Feedbacks() {
                               handler();
                               setDownloadMenuVisible(false);
                             }}
-                            className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700"
+                            className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-300"
                           >
                             Export as {format}
                           </button>
@@ -969,10 +981,10 @@ function Admin_Manage_Feedbacks() {
           {/* Filter Panel */}
           {renderFilterPanel()}
 
-          <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 overflow-hidden">
+          <div className="bg-gray-300 rounded-lg shadow-lg border border-gray-800 overflow-hidden">
             <div className="overflow-x-auto">
               <table id="feedback-table" className="w-full text-left">
-                <thead className="bg-gray-800 text-gray-400 text-xs uppercase">
+                <thead className="bg-gray-300 text-gray-400 text-xs uppercase">
                   <tr>
                     <th
                       className="p-4 cursor-pointer"
@@ -1012,11 +1024,11 @@ function Admin_Manage_Feedbacks() {
                     currentFeedbacks.map((feedback) => (
                       <tr
                         key={feedback.id}
-                        className="border-t border-gray-800 hover:bg-gray-800 transition"
+                        className="border-t border-gray-800 hover:bg-gray-300 transition"
                       >
                         <td className="p-4">{renderStars(feedback.rating)}</td>
                         <td className="p-4">
-                          <div className="flex items-center">
+                          <div className="flex items-center text-gray-700">
                             <div className="max-w-xs truncate">
                               {feedback.comment.substring(0, 50)}
                               {feedback.comment.length > 50 ? "..." : ""}
@@ -1026,7 +1038,7 @@ function Admin_Manage_Feedbacks() {
                                 onClick={() =>
                                   openCommentModal(feedback.comment)
                                 }
-                                className="ml-2 text-green-400 hover:text-green-300"
+                                className="ml-2 text-gray-700 hover:text-gray-700"
                               >
                                 <FontAwesomeIcon icon={faEye} />
                               </button>
@@ -1046,11 +1058,11 @@ function Admin_Manage_Feedbacks() {
                         <td className="p-4">
                           {feedback.relocation ? (
                             <div className="flex flex-col">
-                              <span className="font-medium">
+                              <span className="text-gray-700 font-medium">
                                 {feedback.relocation.district},{feedback.relocation.sector}
-                                <p className="text-green-800">with</p>
+                                <p className="text-gray-700">with</p>
                               </span>
-                              <span className="font-medium">
+                              <span className=" text-gray-700 font-medium">
                                 {feedback.relocation.altitude},{feedback.relocation.soil_type}
                               </span>
                             </div>
@@ -1058,7 +1070,7 @@ function Admin_Manage_Feedbacks() {
                             "N/A"
                           )}
                         </td>
-                        <td className="p-4">
+                        <td className="p-4 text-gray-700">
                           {new Date(feedback.created_at).toLocaleDateString()}
                         </td>
                         <td className="p-4">
@@ -1072,7 +1084,7 @@ function Admin_Manage_Feedbacks() {
                             </button>
                             <button
                               onClick={() => handleDelete(feedback.id)}
-                              className="text-green-400 hover:text-green-300"
+                              className="text-green-400 hover:text-gray-700"
                               title="Delete"
                             >
                               <FontAwesomeIcon icon={faTrash} />
@@ -1092,23 +1104,23 @@ function Admin_Manage_Feedbacks() {
               </table>
             </div>
 
-            <div className="bg-gray-800 py-3 px-4 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center">
+            <div className="bg-gray-300 py-3 px-4 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center">
               <div className="text-gray-400 mb-2 md:mb-0">
                 Showing{" "}
-                <span className="font-medium text-white">
+                <span className="font-medium text-gray-700">
                   {filteredData.length > 0
                     ? (currentPage - 1) * feedbacksPerPage + 1
                     : 0}
                 </span>{" "}
                 to{" "}
-                <span className="font-medium text-white">
+                <span className="font-medium text-gray-700">
                   {Math.min(
                     currentPage * feedbacksPerPage,
                     filteredData.length
                   )}
                 </span>{" "}
                 of{" "}
-                <span className="font-medium text-white">
+                <span className="font-medium text-gray-700">
                   {filteredData.length}
                 </span>{" "}
                 entries
@@ -1121,7 +1133,7 @@ function Admin_Manage_Feedbacks() {
                     setFeedbacksPerPage(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-gray-700 border border-gray-600 text-gray-300 px-3 py-1 rounded mr-2"
+                  className="bg-gray-300 border border-gray-600 text-gray-300 px-3 py-1 rounded mr-2"
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -1137,8 +1149,8 @@ function Admin_Manage_Feedbacks() {
                         disabled={currentPage === 1}
                         className={`px-3 py-1 rounded ${
                           currentPage === 1
-                            ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                            : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                            : "bg-gray-300 text-gray-300 hover:bg-gray-600"
                         }`}
                       >
                         Prev
@@ -1163,8 +1175,8 @@ function Admin_Manage_Feedbacks() {
                               onClick={() => paginate(pageNum)}
                               className={`px-3 py-1 rounded ${
                                 currentPage === pageNum
-                                  ? "bg-blue-600 text-white"
-                                  : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                                  ? "bg-blue-600 text-gray-700"
+                                  : "bg-gray-300 text-gray-300 hover:bg-gray-600"
                               }`}
                             >
                               {pageNum}
@@ -1182,8 +1194,8 @@ function Admin_Manage_Feedbacks() {
                         disabled={currentPage === totalPages}
                         className={`px-3 py-1 rounded ${
                           currentPage === totalPages
-                            ? "bg-gray-700 text-gray-500 cursor-not-allowed"
-                            : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+                            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                            : "bg-gray-300 text-gray-300 hover:bg-gray-600"
                         }`}
                       >
                         Next
